@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas My Love</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            max-width: 600px;
+        }
+
+        .christmas-tree {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px #00ff00); }
+            to { filter: drop-shadow(0 0 30px #ff0000); }
+        }
+
+        .title {
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            margin-bottom: 10px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .name {
+            font-size: 3rem;
+            color: #ff6b6b;
+            font-weight: bold;
+            text-shadow: 0 0 30px rgba(255, 107, 107, 0.8);
+            margin-bottom: 30px;
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .letter {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .letter p {
+            color: #fff;
+            font-size: 1.2rem;
+            line-height: 2;
+            text-align: left;
+        }
+
+        .signature {
+            margin-top: 20px;
+            font-style: italic;
+            color: #ffd700;
+            font-size: 1.3rem;
+        }
+
+        .hearts {
+            margin-top: 30px;
+            font-size: 2rem;
+            animation: heartbeat 1s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Snowflakes */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: #fff;
+            font-size: 1.5rem;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* Decorative lights */
+        .lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            display: flex;
+            justify-content: space-around;
+            z-index: 5;
+        }
+
+        .light {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            animation: blink 1s ease-in-out infinite alternate;
+        }
+
+        .light:nth-child(odd) { background: #ff0000; animation-delay: 0s; }
+        .light:nth-child(even) { background: #00ff00; animation-delay: 0.5s; }
+        .light:nth-child(3n) { background: #ffd700; animation-delay: 0.25s; }
+        .light:nth-child(4n) { background: #00bfff; animation-delay: 0.75s; }
+
+        @keyframes blink {
+            from { opacity: 0.3; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+
+        .gift {
+            font-size: 50px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gift:hover {
+            transform: scale(1.3) rotate(10deg);
+        }
+
+        /* Gallery Styles */
+        .gallery {
+            margin-top: 40px;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        .gallery-title {
+            color: #ffd700;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        .photos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .photo-frame {
+            background: linear-gradient(135deg, #c41e3a, #165b33);
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            overflow: hidden;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .photo-frame img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .photo-frame img {
+                width: 140px;
+                height: 140px;
+            }
+        }
+
+        /* Music Control */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            background: linear-gradient(135deg, #c41e3a, #165b33);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 3px solid #ffd700;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .music-control span {
+            font-size: 28px;
+        }
+
+        .music-control.playing {
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4); }
+            50% { box-shadow: 0 5px 30px rgba(255, 215, 0, 0.6); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative Lights -->
+    <div class="lights">
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+    </div>
+
+    <div class="container">
+        <div class="christmas-tree">🎄</div>
+
+        <h1 class="title">Merry Christmas</h1>
+        <h2 class="name">Bae Hồng Nhung</h2>
+
+        <div class="letter">
+            <p>
+                Giáng sinh năm nay, anh muốn gửi đến em những lời yêu thương nhất.
+                <br><br>
+                Cảm ơn em đã đến bên anh, cảm ơn em vì những nụ cười,
+                những khoảnh khắc hạnh phúc mà em đã mang lại.
+                <br><br>
+                Anh mong rằng mùa Giáng sinh này và tất cả những mùa sau,
+                em sẽ luôn ở bên anh, để chúng ta cùng nhau tạo nên
+                những kỷ niệm đẹp nhất.
+                <br><br>
+                <strong>Anh yêu em nhiều lắm!</strong>
+            </p>
+            <p class="signature">- Nguyễn Văn Linh -</p>
+        </div>
+
+        <div class="hearts">❤️ 💕 ❤️</div>
+
+        <div class="gallery">
+            <h3 class="gallery-title">📸 Kỷ Niệm Của Chúng Mình 📸</h3>
+            <div class="photos">
+                <div class="photo-frame">
+                    <img src="images/IMG_6339.JPG" alt="Ảnh kỷ niệm 1">
+                </div>
+                <div class="photo-frame">
+                    <img src="images/IMG_6340.JPG" alt="Ảnh kỷ niệm 2">
+                </div>
+                <div class="photo-frame">
+                    <img src="images/IMG_6341.JPG" alt="Ảnh kỷ niệm 3">
+                </div>
+                <div class="photo-frame">
+                    <img src="images/IMG_1081.JPG" alt="Ảnh kỷ niệm 4">
+                </div>
+                <div class="photo-frame">
+                    <img src="images/IMG_1087.JPG" alt="Ảnh kỷ niệm 5">
+                </div>
+                <div class="photo-frame">
+                    <img src="images/IMG_8769.jpg" alt="Ảnh kỷ niệm 6">
+                </div>
+            </div>
+        </div>
+
+        <div class="gift">🎁</div>
+    </div>
+
+    <!-- Music Control -->
+    <div class="music-control" id="musicBtn">
+        <span>🎵</span>
+    </div>
+    <audio id="bgMusic" loop>
+        <source src="sounds/last_christmas.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Create snowflakes
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = ['❄', '❅', '❆', '✧', '✦'][Math.floor(Math.random() * 5)];
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.fontSize = (Math.random() * 1.5 + 0.5) + 'rem';
+            snowflake.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 7000);
+        }
+
+        // Create snowflakes periodically
+        setInterval(createSnowflake, 150);
+
+        // Create initial snowflakes
+        for (let i = 0; i < 30; i++) {
+            setTimeout(createSnowflake, i * 100);
+        }
+
+        // Gift click effect
+        document.querySelector('.gift').addEventListener('click', function() {
+            this.innerHTML = '💝';
+            setTimeout(() => {
+                alert('🎄 Anh yêu em! 🎄\n\nChúc em một Giáng sinh thật vui vẻ và hạnh phúc bên anh! 💕');
+                this.innerHTML = '🎁';
+            }, 300);
+        });
+
+        // Music control
+        const musicBtn = document.getElementById('musicBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        function playMusic() {
+            bgMusic.play();
+            musicBtn.classList.add('playing');
+            musicBtn.querySelector('span').textContent = '🔊';
+            isPlaying = true;
+        }
+
+        function pauseMusic() {
+            bgMusic.pause();
+            musicBtn.classList.remove('playing');
+            musicBtn.querySelector('span').textContent = '🎵';
+            isPlaying = false;
+        }
+
+        // Auto play when page loads
+        bgMusic.volume = 0.5;
+        bgMusic.play().then(() => {
+            isPlaying = true;
+            musicBtn.classList.add('playing');
+            musicBtn.querySelector('span').textContent = '🔊';
+        }).catch(() => {
+            // Browser blocked autoplay, play on first click
+            document.body.addEventListener('click', function autoPlay() {
+                if (!isPlaying) {
+                    playMusic();
+                }
+                document.body.removeEventListener('click', autoPlay);
+            }, { once: true });
+        });
+
+        musicBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (isPlaying) {
+                pauseMusic();
+            } else {
+                playMusic();
+            }
+        });
+    </script>
+</body>
+</html>
